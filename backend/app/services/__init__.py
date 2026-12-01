@@ -22,6 +22,12 @@ from app.services.tooling import ToolingService
 from app.services.water_stop import WaterStopService
 from app.services.rectify import RectifyService
 from app.services.completion import CompletionService
+from app.services.exit_handover import (
+    ExitCloseoutModuleService,
+    ExitHandoverModuleService,
+    ExitShiftModuleService,
+    ExitWorkModuleService,
+)
 
 SERVICES: dict[str, BaseModuleService] = {
     "daily_log": DailyLogService(),
@@ -44,6 +50,10 @@ SERVICES: dict[str, BaseModuleService] = {
     "water_stop": WaterStopService(),
     "rectify": RectifyService(),
     "completion": CompletionService(),
+    "exit_shift": ExitShiftModuleService(),
+    "exit_work": ExitWorkModuleService(),
+    "exit_handover": ExitHandoverModuleService(),
+    "exit_closeout": ExitCloseoutModuleService(),
 }
 
 

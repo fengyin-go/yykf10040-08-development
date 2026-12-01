@@ -31,7 +31,13 @@ def health() -> dict[str, object]:
 @app.get("/api/overview")
 def overview() -> dict[str, object]:
     """运营概览：把各业务模块的待处理量汇总成看板卡片。"""
-    return store.overview()
+    data = store.overview()
+    closeouts = len([
+        row for row in store.rows("exit_closeout")
+        if row.get("状态") not in ("已结清",)
+    ])
+    data["cards"].append({"label": "分包待收尾", "value": closeouts})
+    return data
 
 
 # 资源路由含 /api/{module}，必须放在 health / overview 之后注册，
